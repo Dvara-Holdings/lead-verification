@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Call - LeadGen Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="video-container">
+        <!-- Top Navigation -->
+        <nav class="video-navbar">
+            <div class="nav-brand">
+                <i class="fas fa-video"></i>
+                LeadGen Pro - Video KYC
+            </div>
+            <div class="nav-controls">
+                <span class="meeting-info">
+                    <i class="fas fa-hashtag"></i>
+                    Meeting ID: KYC-2024-001
+                </span>
+                <span class="timer" id="timer">
+                    <i class="fas fa-clock"></i>
+                    00:00
+                </span>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <div class="video-main">
+                        <!-- Left Side - Customer Info Panel -->
+            <div class="customer-info-panel" id="customer-info-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-user"></i> Customer Info</h3>
+                    <button class="panel-toggle" onclick="togglePanel('customer-info-panel')">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                </div>
+                <div class="panel-content">
+                    <div class="customer-card">
+                        <div class="customer-header">
+                            <div class="customer-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="customer-details">
+                                <h3>John Doe</h3>
+                                <p class="customer-phone">
+                                    <i class="fas fa-phone"></i>
+                                    +91 98765 43210
+                                </p>
+                                <p class="customer-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Mumbai, Maharashtra
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="location-map">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map"></i>
+                                <p>Location Map</p>
+                            </div>
+                        </div>
+                        
+                        <div class="customer-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">KYC Status</span>
+                                <span class="stat-value in-progress">In Progress</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Steps Completed</span>
+                                <span class="stat-value">3/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center - Video Area -->
+            <div class="video-area">
+                <div class="video-grid">
+                    <div class="video-participant main-participant">
+                        <div class="video-placeholder">
+                            <div class="camera-off">
+                                <i class="fas fa-video-slash"></i>
+                            </div>
+                            <p>Customer Camera</p>
+                        </div>
+                        <div class="participant-name">Customer</div>
+                    </div>
+                    
+                    <div class="video-participant">
+                        <div class="video-placeholder">
+                            <div class="camera-off">
+                                <i class="fas fa-video-slash"></i>
+                            </div>
+                            <p>Manager Camera</p>
+                        </div>
+                        <div class="participant-name">Manager</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side - Workflow Steps -->
+            <div class="workflow-panel" id="workflow-panel">
+                <div class="panel-header">
+                    <h3><i class="fas fa-tasks"></i> KYC Workflow</h3>
+                    <button class="panel-toggle" onclick="togglePanel('workflow-panel')">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                <div class="panel-content">
+                    <div class="workflow-progress">
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%;"></div>
+                        </div>
+                        <span class="progress-text">0/7 Steps Completed</span>
+                    </div>
+                    
+                    <div class="workflow-steps">
+                    <div class="workflow-step" data-step="1" id="step-1">
+                        <div class="step-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Send Consent OTP</h4>
+                            <p id="step-1-desc">Click to send OTP to customer</p>
+                            <div class="step-details">
+                                <span class="step-time" id="step-1-time">Not started</span>
+                                <div class="step-actions">
+                                    <button class="btn-action" onclick="performStep(1, 'send-otp')" id="btn-step-1">
+                                        <i class="fas fa-paper-plane"></i>
+                                        Send OTP
+                                    </button>
+                                    <button class="btn-view-details" onclick="showStepDetails(1)">
+                                        <i class="fas fa-eye"></i>
+                                        Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step" data-step="2" id="step-2">
+                        <div class="step-icon">
+                            <i class="fas fa-shield-check"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Verify OTP</h4>
+                            <p id="step-2-desc">Enter OTP to verify consent</p>
+                            <div class="step-details">
+                                <span class="step-time" id="step-2-time">Waiting for OTP</span>
+                                <div class="step-actions">
+                                    <div class="otp-input-container" id="otp-input-container" style="display: none;">
+                                        <input type="text" id="otp-input" placeholder="Enter 6-digit OTP" maxlength="6" class="otp-input">
+                                        <button class="btn-action" onclick="verifyOTP()" id="btn-verify-otp">
+                                            <i class="fas fa-check"></i>
+                                            Verify
+                                        </button>
+                                    </div>
+                                    <button class="btn-action" onclick="performStep(2, 'verify-otp')" id="btn-step-2" disabled>
+                                        <i class="fas fa-key"></i>
+                                        Enter OTP
+                                    </button>
+                                    <button class="btn-view-details" onclick="showStepDetails(2)" id="btn-details-2" style="display: none;">
+                                        <i class="fas fa-eye"></i>
+                                        Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step" data-step="3" id="step-3">
+                        <div class="step-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Face Image Capture & Verification</h4>
+                            <p id="step-3-desc">Capture and verify customer's face</p>
+                            <div class="step-details">
+                                <span class="step-time" id="step-3-time">Waiting for previous step</span>
+                                <div class="step-actions">
+                                    <button class="btn-action" onclick="performStep(3, 'capture-face')" id="btn-step-3" disabled>
+                                        <i class="fas fa-camera"></i>
+                                        Capture Face
+                                    </button>
+                                    <button class="btn-action" onclick="verifyFace()" id="btn-verify-face" style="display: none;">
+                                        <i class="fas fa-check"></i>
+                                        Verify Face
+                                    </button>
+                                    <button class="btn-view-details" onclick="showStepDetails(3)" id="btn-details-3" style="display: none;">
+                                        <i class="fas fa-eye"></i>
+                                        Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step" data-step="4" id="step-4">
+                        <div class="step-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>ID Document Capture & OCR</h4>
+                            <p id="step-4-desc">Capture and process ID documents</p>
+                            <div class="step-details">
+                                <span class="step-time" id="step-4-time">Waiting for previous step</span>
+                                <div class="step-actions">
+                                    <button class="btn-action" onclick="performStep(4, 'capture-doc')" id="btn-step-4" disabled>
+                                        <i class="fas fa-id-card"></i>
+                                        Capture Document
+                                    </button>
+                                    <button class="btn-action" onclick="verifyDocument()" id="btn-verify-doc" style="display: none;">
+                                        <i class="fas fa-check"></i>
+                                        Verify Document
+                                    </button>
+                                    <button class="btn-view-details" onclick="showStepDetails(4)" id="btn-details-4" style="display: none;">
+                                        <i class="fas fa-eye"></i>
+                                        Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step" data-step="5" id="step-5">
+                        <div class="step-icon">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>DOB, Address & Name Matching</h4>
+                            <p id="step-5-desc">Verify document data matches</p>
+                            <div class="step-details">
+                                <span class="step-time" id="step-5-time">Waiting for previous step</span>
+                                <div class="step-actions">
+                                    <button class="btn-action" onclick="performStep(5, 'verify-data')" id="btn-step-5" disabled>
+                                        <i class="fas fa-check-double"></i>
+                                        Verify Data
+                                    </button>
+                                    <button class="btn-view-details" onclick="showStepDetails(5)">
+                                        <i class="fas fa-eye"></i>
+                                        Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step" data-step="6" id="step-6">
+                        <div class="step-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>House Image & Lifestyle Index</h4>
+                            <p id="step-6-desc">Capture house image for lifestyle assessment</p>
+                            <div class="step-details">
+                                <span class="step-time" id="step-6-time">Waiting for previous step</span>
+                                <div class="step-actions">
+                                    <button class="btn-action" onclick="performStep(6, 'capture-house')" id="btn-step-6" disabled>
+                                        <i class="fas fa-home"></i>
+                                        Capture House
+                                    </button>
+                                    <button class="btn-action" onclick="verifyHouse()" id="btn-verify-house" style="display: none;">
+                                        <i class="fas fa-check"></i>
+                                        Verify House
+                                    </button>
+                                    <button class="btn-view-details" onclick="showStepDetails(6)" id="btn-details-6" style="display: none;">
+                                        <i class="fas fa-eye"></i>
+                                        Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step" data-step="7" id="step-7">
+                        <div class="step-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="step-content">
+                            <h4>Credit Bureau Check</h4>
+                            <p id="step-7-desc">Perform credit bureau verification</p>
+                            <div class="step-details">
+                                <span class="step-time" id="step-7-time">Waiting for previous step</span>
+                                <div class="step-actions">
+                                    <button class="btn-action" onclick="performStep(7, 'credit-check')" id="btn-step-7" disabled>
+                                        <i class="fas fa-credit-card"></i>
+                                        Check Credit
+                                    </button>
+                                    <button class="btn-view-details" onclick="showStepDetails(7)">
+                                        <i class="fas fa-eye"></i>
+                                        Details
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Captured Images Panel -->
+        <div class="captured-images-panel">
+            <div class="images-header">
+                <h3><i class="fas fa-images"></i> Captured Images</h3>
+                <span class="image-count">6 Images</span>
+            </div>
+            <div class="images-container">
+                <div class="image-item" onclick="showFullImage('face-image', 'Face Image', '2:22 PM')">
+                    <div class="image-preview">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzY2N2VFQSIvPgo8Y2lyY2xlIGN4PSIyNCIgY3k9IjE4IiByPSI2IiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNOCAzNkM4IDMwLjYyNzQgMTIuNjI3NCAyNiAxOCAyNkgzMEMzNS4zNzI2IDI2IDQwIDMwLjYyNzQgNDAgMzZWMzZIMDhWMzZaIiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K" alt="Face Image">
+                    </div>
+                    <div class="image-info">
+                        <span class="image-type">Face Image</span>
+                        <span class="image-time">2:22 PM</span>
+                    </div>
+                </div>
+                <div class="image-item" onclick="showFullImage('aadhaar-image', 'Aadhaar Card', '2:25 PM')">
+                    <div class="image-preview">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzY2N2VFQSIvPgo8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiAxNkgzMk0xNiAyMEgzMk0xNiAyNEgzMCIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjIiLz4KPC9zdmc+Cg==" alt="Aadhaar Card">
+                    </div>
+                    <div class="image-info">
+                        <span class="image-type">Aadhaar Card</span>
+                        <span class="image-time">2:25 PM</span>
+                    </div>
+                </div>
+                <div class="image-item" onclick="showFullImage('house-image', 'House Image', '2:28 PM')">
+                    <div class="image-preview">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzY2N2VFQSIvPgo8cGF0aCBkPSJNMTIgMzZWMjRMMjQgMTJMMzYgMjRWMzZIMTJaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTggMzZWMjZIMzBWMzZIMThaIiBmaWxsPSIjNjY3RUVBIi8+CjxwYXRoIGQ9Ik0yMiAyNkgyNlYzMEgyMlYyNloiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=" alt="House Image">
+                    </div>
+                    <div class="image-info">
+                        <span class="image-type">House Image</span>
+                        <span class="image-time">2:28 PM</span>
+                    </div>
+                </div>
+                <div class="image-item" onclick="showFullImage('pan-image', 'PAN Card', '2:30 PM')">
+                    <div class="image-preview">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzY2N2VFQSIvPgo8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiAxNkgzMk0xNiAyMEgzMk0xNiAyNEgzMCIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjIiLz4KPHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHZpZXdCb3g9IjAgMCAxMiAxMiIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zIDZMOSA2TTYgM1Y5IiBzdHJva2U9IiM2NjdFRUEiIHN0cm9rZS13aWR0aD0iMS41Ii8+Cjwvc3ZnPgo8L3N2Zz4K" alt="PAN Card">
+                    </div>
+                    <div class="image-info">
+                        <span class="image-type">PAN Card</span>
+                        <span class="image-time">2:30 PM</span>
+                    </div>
+                </div>
+                <div class="image-item" onclick="showFullImage('selfie-image', 'Selfie', '2:32 PM')">
+                    <div class="image-preview">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzY2N2VFQSIvPgo8Y2lyY2xlIGN4PSIyNCIgY3k9IjIwIiByPSI4IiBmaWxsPSJ3aGl0ZSIvPgo8Y2lyY2xlIGN4PSIyMCIgY3k9IjE4IiByPSIyIiBmaWxsPSIjNjY3RUVBIi8+CjxjaXJjbGUgY3g9IjI4IiBjeT0iMTgiIHI9IjIiIGZpbGw9IiM2NjdFRUEiLz4KPHBhdGggZD0iTTIwIDI2QzIyIDI4IDI2IDI4IDI4IDI2IiBzdHJva2U9IiM2NjdFRUEiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" alt="Selfie">
+                    </div>
+                    <div class="image-info">
+                        <span class="image-type">Selfie</span>
+                        <span class="image-time">2:32 PM</span>
+                    </div>
+                </div>
+                <div class="image-item" onclick="showFullImage('additional-doc', 'Additional Doc', '2:35 PM')">
+                    <div class="image-preview">
+                        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOCIgZmlsbD0iIzY2N2VFQSIvPgo8cmVjdCB4PSIxMiIgeT0iMTIiIHdpZHRoPSIyNCIgaGVpZ2h0PSIxNiIgcng9IjIiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiAxNkgzMk0xNiAyMEgzMk0xNiAyNEgzMCIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjIiLz4KPHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iMTIiIHZpZXdCb3g9IjAgMCAxMiAxMiIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0yIDJIMTBWMTBIMloiIHN0cm9rZT0iIzY2N0VFQSIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxwYXRoIGQ9Ik02IDZMMTAgMTBNMTAgNkw2IDEwIiBzdHJva2U9IiM2NjdFRUEiIHN0cm9rZS13aWR0aD0iMSIvPgo8L3N2Zz4KPC9zdmc+Cg==" alt="Additional Doc">
+                    </div>
+                    <div class="image-info">
+                        <span class="image-type">Additional Doc</span>
+                        <span class="image-time">2:35 PM</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Controls -->
+        <div class="video-controls">
+            <div class="control-buttons">
+                <button class="control-btn" id="mute-btn">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                
+                <button class="control-btn" id="video-btn">
+                    <i class="fas fa-video"></i>
+                </button>
+                
+                <button class="control-btn" id="screen-btn">
+                    <i class="fas fa-desktop"></i>
+                </button>
+                
+                <button class="control-btn" id="chat-btn">
+                    <i class="fas fa-comments"></i>
+                </button>
+                
+                <button class="control-btn" id="report-btn" onclick="showReportModal()">
+                    <i class="fas fa-file-alt"></i>
+                </button>
+            </div>
+            
+            <button class="end-call-btn" id="end-call-btn">
+                <i class="fas fa-phone-slash"></i>
+                End Call
+            </button>
+        </div>
+
+        <!-- Step Details Modal -->
+        <div class="step-modal" id="step-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modal-title">Step Details</h3>
+                    <button class="close-modal" onclick="closeStepModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Content will be dynamically loaded -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Comprehensive Meeting Report Modal -->
+        <div class="report-modal" id="report-modal">
+            <div class="report-modal-content">
+                <div class="report-modal-header">
+                    <h3><i class="fas fa-file-alt"></i> Comprehensive Meeting Report</h3>
+                    <div class="report-actions">
+                        <button class="btn-action" onclick="downloadReport()">
+                            <i class="fas fa-download"></i>
+                            Download PDF
+                        </button>
+                        <button class="btn-action" onclick="shareReport()">
+                            <i class="fas fa-share"></i>
+                            Share
+                        </button>
+                        <button class="close-report-modal" onclick="closeReportModal()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="report-modal-body">
+                    <div class="report-section">
+                        <h4><i class="fas fa-info-circle"></i> Meeting Information</h4>
+                        <div class="report-grid">
+                            <div class="report-item">
+                                <span class="report-label">Meeting ID:</span>
+                                <span class="report-value">KYC-2024-001</span>
+                            </div>
+                            <div class="report-item">
+                                <span class="report-label">Date:</span>
+                                <span class="report-value">December 15, 2024</span>
+                            </div>
+                            <div class="report-item">
+                                <span class="report-label">Duration:</span>
+                                <span class="report-value">45 minutes</span>
+                            </div>
+                            <div class="report-item">
+                                <span class="report-label">Status:</span>
+                                <span class="report-value status-completed">Completed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4><i class="fas fa-user"></i> Customer Information</h4>
+                        <div class="report-grid">
+                            <div class="report-item">
+                                <span class="report-label">Name:</span>
+                                <span class="report-value">John Doe</span>
+                            </div>
+                            <div class="report-item">
+                                <span class="report-label">Phone:</span>
+                                <span class="report-value">+91 98765 43210</span>
+                            </div>
+                            <div class="report-item">
+                                <span class="report-label">Email:</span>
+                                <span class="report-value">john.doe@email.com</span>
+                            </div>
+                            <div class="report-item">
+                                <span class="report-label">Location:</span>
+                                <span class="report-value">Mumbai, Maharashtra</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4><i class="fas fa-tasks"></i> KYC Workflow Summary</h4>
+                        <div class="workflow-summary">
+                            <div class="workflow-item completed">
+                                <div class="workflow-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="workflow-details">
+                                    <h5>Send Consent OTP</h5>
+                                    <p>OTP sent successfully to customer's mobile</p>
+                                    <span class="workflow-time">Completed at 2:15 PM</span>
+                                </div>
+                            </div>
+                            <div class="workflow-item completed">
+                                <div class="workflow-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="workflow-details">
+                                    <h5>Verify OTP</h5>
+                                    <p>OTP verified successfully</p>
+                                    <span class="workflow-time">Completed at 2:18 PM</span>
+                                </div>
+                            </div>
+                            <div class="workflow-item completed">
+                                <div class="workflow-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="workflow-details">
+                                    <h5>Face Image Capture & Verification</h5>
+                                    <p>Face captured and verified successfully</p>
+                                    <span class="workflow-time">Completed at 2:22 PM</span>
+                                </div>
+                            </div>
+                            <div class="workflow-item completed">
+                                <div class="workflow-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="workflow-details">
+                                    <h5>ID Document Capture & OCR</h5>
+                                    <p>Document captured and processed successfully</p>
+                                    <span class="workflow-time">Completed at 2:25 PM</span>
+                                </div>
+                            </div>
+                            <div class="workflow-item completed">
+                                <div class="workflow-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="workflow-details">
+                                    <h5>DOB, Address & Name Matching</h5>
+                                    <p>Data verified successfully</p>
+                                    <span class="workflow-time">Completed at 2:28 PM</span>
+                                </div>
+                            </div>
+                            <div class="workflow-item completed">
+                                <div class="workflow-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="workflow-details">
+                                    <h5>House Image & Lifestyle Index</h5>
+                                    <p>House image captured and lifestyle assessed</p>
+                                    <span class="workflow-time">Completed at 2:30 PM</span>
+                                </div>
+                            </div>
+                            <div class="workflow-item completed">
+                                <div class="workflow-icon">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="workflow-details">
+                                    <h5>Credit Bureau Check</h5>
+                                    <p>Credit check completed successfully</p>
+                                    <span class="workflow-time">Completed at 2:32 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4><i class="fas fa-images"></i> Captured Documents</h4>
+                        <div class="documents-grid">
+                            <div class="document-item">
+                                <div class="document-icon">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h5>Face Image</h5>
+                                    <p>High quality face capture</p>
+                                    <span class="document-time">2:22 PM</span>
+                                </div>
+                            </div>
+                            <div class="document-item">
+                                <div class="document-icon">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h5>Aadhaar Card</h5>
+                                    <p>Government ID verification</p>
+                                    <span class="document-time">2:25 PM</span>
+                                </div>
+                            </div>
+                            <div class="document-item">
+                                <div class="document-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h5>House Image</h5>
+                                    <p>Residential verification</p>
+                                    <span class="document-time">2:28 PM</span>
+                                </div>
+                            </div>
+                            <div class="document-item">
+                                <div class="document-icon">
+                                    <i class="fas fa-credit-card"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h5>PAN Card</h5>
+                                    <p>Tax identification</p>
+                                    <span class="document-time">2:30 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4><i class="fas fa-chart-bar"></i> Verification Results</h4>
+                        <div class="verification-results">
+                            <div class="result-item success">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Identity Verification: Passed</span>
+                            </div>
+                            <div class="result-item success">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Address Verification: Passed</span>
+                            </div>
+                            <div class="result-item success">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Document Authenticity: Verified</span>
+                            </div>
+                            <div class="result-item success">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Credit Score: 750 (Good)</span>
+                            </div>
+                            <div class="result-item success">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Lifestyle Index: 8.5/10</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h4><i class="fas fa-sticky-note"></i> Manager Notes</h4>
+                        <div class="manager-notes">
+                            <p>Customer completed all KYC requirements successfully. All documents are verified and authentic. Credit score is good and customer qualifies for the requested loan amount. No issues identified during the verification process.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="image-modal" id="image-modal">
+            <div class="image-modal-content">
+                <div class="image-modal-header">
+                    <h3 id="image-modal-title">Image Title</h3>
+                    <div class="image-modal-info">
+                        <span id="image-modal-time">Time</span>
+                        <span id="image-modal-type">Type</span>
+                    </div>
+                    <button class="close-image-modal" onclick="closeImageModal()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="image-modal-body">
+                    <div class="full-image-container">
+                        <img id="full-image" src="" alt="Full Image">
+                    </div>
+                    <div class="image-details">
+                        <div class="detail-row">
+                            <span class="detail-label">Image Type:</span>
+                            <span class="detail-value" id="detail-image-type">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Captured Time:</span>
+                            <span class="detail-value" id="detail-captured-time">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Image Quality:</span>
+                            <span class="detail-value" id="detail-image-quality">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">File Size:</span>
+                            <span class="detail-value" id="detail-file-size">-</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Resolution:</span>
+                            <span class="detail-value" id="detail-resolution">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timer functionality
+        let startTime = Date.now();
+        setInterval(function() {
+            let elapsed = Date.now() - startTime;
+            let minutes = Math.floor(elapsed / 60000);
+            let seconds = Math.floor((elapsed % 60000) / 1000);
+            document.getElementById('timer').textContent = 
+                (minutes < 10 ? '0' : '') + minutes + ':' + (seconds < 10 ? '0' : '') + seconds;
+        }, 1000);
+
+        // Control button toggles
+        document.getElementById('mute-btn').addEventListener('click', function() {
+            this.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (this.classList.contains('active')) {
+                icon.className = 'fas fa-microphone-slash';
+            } else {
+                icon.className = 'fas fa-microphone';
+            }
+        });
+
+        document.getElementById('video-btn').addEventListener('click', function() {
+            this.classList.toggle('active');
+            const icon = this.querySelector('i');
+            if (this.classList.contains('active')) {
+                icon.className = 'fas fa-video-slash';
+            } else {
+                icon.className = 'fas fa-video';
+            }
+        });
+
+        document.getElementById('screen-btn').addEventListener('click', function() {
+            this.classList.toggle('active');
+        });
+
+        document.getElementById('chat-btn').addEventListener('click', function() {
+            this.classList.toggle('active');
+        });
+
+        document.getElementById('end-call-btn').addEventListener('click', function() {
+            if (confirm('Are you sure you want to end the call?')) {
+                window.location.href = 'meeting-creation.html';
+            }
+        });
+
+        // Dynamic Workflow System
+        let workflowState = {
+            currentStep: 1,
+            completedSteps: [],
+            stepData: {}
+        };
+
+        // Initialize workflow
+        function initializeWorkflow() {
+            updateProgressBar();
+            enableStep(1);
+        }
+
+        // Perform workflow step
+        function performStep(stepNumber, action) {
+            const stepElement = document.getElementById(`step-${stepNumber}`);
+            const button = document.getElementById(`btn-step-${stepNumber}`);
+            const descElement = document.getElementById(`step-${stepNumber}-desc`);
+            const timeElement = document.getElementById(`step-${stepNumber}-time`);
+            
+            if (action === 'verify-otp') {
+                // Show OTP input for step 2
+                showOTPInput();
+                return;
+            }
+            
+            // Disable current button
+            button.disabled = true;
+            button.classList.add('in-progress');
+            
+            // Update step description
+            descElement.textContent = getStepActionText(action, 'in-progress');
+            timeElement.textContent = `Started at ${getCurrentTime()}`;
+            
+            // Simulate processing time
+            setTimeout(() => {
+                if (action === 'capture-face' || action === 'capture-doc' || action === 'capture-house') {
+                    // Show verification button after capture
+                    showVerificationButton(stepNumber, action);
+                } else {
+                    completeStep(stepNumber, action);
+                }
+            }, getProcessingTime(action));
+        }
+
+        // Show OTP input for step 2
+        function showOTPInput() {
+            const otpContainer = document.getElementById('otp-input-container');
+            const button = document.getElementById('btn-step-2');
+            const descElement = document.getElementById('step-2-desc');
+            const timeElement = document.getElementById('step-2-time');
+            
+            button.style.display = 'none';
+            otpContainer.style.display = 'flex';
+            descElement.textContent = 'Enter the 6-digit OTP sent to your mobile';
+            timeElement.textContent = `Started at ${getCurrentTime()}`;
+            
+            // Focus on OTP input
+            document.getElementById('otp-input').focus();
+        }
+
+        // Verify OTP function
+        function verifyOTP() {
+            const otpInput = document.getElementById('otp-input');
+            const otpValue = otpInput.value.trim();
+            
+            if (otpValue.length !== 6 || !/^\d{6}$/.test(otpValue)) {
+                showNotification('Please enter a valid 6-digit OTP', 'error');
+                return;
+            }
+            
+            // Simulate OTP verification
+            const verifyButton = document.getElementById('btn-verify-otp');
+            verifyButton.disabled = true;
+            verifyButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+            
+            setTimeout(() => {
+                completeStep(2, 'verify-otp');
+            }, 200);
+        }
+
+        // Show verification button after capture
+        function showVerificationButton(stepNumber, action) {
+            const button = document.getElementById(`btn-step-${stepNumber}`);
+            const verifyButton = document.getElementById(`btn-verify-${action.split('-')[1]}`);
+            const descElement = document.getElementById(`step-${stepNumber}-desc`);
+            const timeElement = document.getElementById(`step-${stepNumber}-time`);
+            
+            button.style.display = 'none';
+            verifyButton.style.display = 'inline-flex';
+            
+            const actionTexts = {
+                'capture-face': 'Face image captured. Click to verify.',
+                'capture-doc': 'Document captured. Click to verify.',
+                'capture-house': 'House image captured. Click to verify.'
+            };
+            
+            descElement.textContent = actionTexts[action];
+            timeElement.textContent = `Captured at ${getCurrentTime()}`;
+        }
+
+        // Verify face function
+        function verifyFace() {
+            const verifyButton = document.getElementById('btn-verify-face');
+            verifyButton.disabled = true;
+            verifyButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+            
+            setTimeout(() => {
+                completeStep(3, 'capture-face');
+            }, 200);
+        }
+
+        // Verify document function
+        function verifyDocument() {
+            const verifyButton = document.getElementById('btn-verify-doc');
+            verifyButton.disabled = true;
+            verifyButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+            
+            setTimeout(() => {
+                completeStep(4, 'capture-doc');
+            }, 200);
+        }
+
+        // Verify house function
+        function verifyHouse() {
+            const verifyButton = document.getElementById('btn-verify-house');
+            verifyButton.disabled = true;
+            verifyButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+            
+            setTimeout(() => {
+                completeStep(6, 'capture-house');
+            }, 200);
+        }
+
+        // Complete a step
+        function completeStep(stepNumber, action) {
+            const stepElement = document.getElementById(`step-${stepNumber}`);
+            const button = document.getElementById(`btn-step-${stepNumber}`);
+            const descElement = document.getElementById(`step-${stepNumber}-desc`);
+            const timeElement = document.getElementById(`step-${stepNumber}-time`);
+            const iconElement = stepElement.querySelector('.step-icon i');
+            const detailsButton = document.getElementById(`btn-details-${stepNumber}`);
+            
+            // Update step status
+            stepElement.classList.remove('pending', 'in-progress');
+            stepElement.classList.add('completed');
+            
+            // Update button
+            button.classList.remove('in-progress');
+            button.classList.add('completed');
+            button.innerHTML = '<i class="fas fa-check"></i> Completed';
+            
+            // Update description and time
+            descElement.textContent = getStepActionText(action, 'completed');
+            timeElement.textContent = `Completed at ${getCurrentTime()}`;
+            
+            // Update icon
+            iconElement.className = 'fas fa-check';
+            
+            // Show details button only after completion
+            if (detailsButton) {
+                detailsButton.style.display = 'inline-flex';
+            }
+            
+            // Hide verification buttons if they exist
+            const verifyButtons = stepElement.querySelectorAll('[id^="btn-verify-"]');
+            verifyButtons.forEach(btn => {
+                if (btn.style.display !== 'none') {
+                    btn.style.display = 'none';
+                }
+            });
+            
+            // Add to completed steps
+            workflowState.completedSteps.push(stepNumber);
+            workflowState.stepData[stepNumber] = {
+                action: action,
+                completedAt: getCurrentTime(),
+                status: 'completed'
+            };
+            
+            // Enable next step
+            if (stepNumber < 7) {
+                enableStep(stepNumber + 1);
+            }
+            
+            // Update progress
+            updateProgressBar();
+            
+            // Show success notification
+            showNotification(`Step ${stepNumber} completed successfully!`, 'success');
+        }
+
+        // Enable a step
+        function enableStep(stepNumber) {
+            const button = document.getElementById(`btn-step-${stepNumber}`);
+            const descElement = document.getElementById(`step-${stepNumber}-desc`);
+            const timeElement = document.getElementById(`step-${stepNumber}-time`);
+            
+            if (button) {
+                button.disabled = false;
+                descElement.textContent = getStepActionText(getStepAction(stepNumber), 'ready');
+                timeElement.textContent = 'Ready to start';
+            }
+        }
+
+        // Get step action
+        function getStepAction(stepNumber) {
+            const actions = {
+                1: 'send-otp',
+                2: 'verify-otp',
+                3: 'capture-face',
+                4: 'capture-doc',
+                5: 'verify-data',
+                6: 'capture-house',
+                7: 'credit-check'
+            };
+            return actions[stepNumber] || '';
+        }
+
+        // Get step action text
+        function getStepActionText(action, status) {
+            const texts = {
+                'send-otp': {
+                    'ready': 'Click to send OTP to customer',
+                    'in-progress': 'Sending OTP...',
+                    'completed': 'OTP sent successfully'
+                },
+                'verify-otp': {
+                    'ready': 'Enter OTP to verify consent',
+                    'in-progress': 'Verifying OTP...',
+                    'completed': 'OTP verified successfully'
+                },
+                'capture-face': {
+                    'ready': 'Capture and verify customer\'s face',
+                    'in-progress': 'Capturing face image...',
+                    'completed': 'Face captured and verified'
+                },
+                'capture-doc': {
+                    'ready': 'Capture and process ID documents',
+                    'in-progress': 'Processing document...',
+                    'completed': 'Document captured and processed'
+                },
+                'verify-data': {
+                    'ready': 'Verify document data matches',
+                    'in-progress': 'Verifying data...',
+                    'completed': 'Data verified successfully'
+                },
+                'capture-house': {
+                    'ready': 'Capture house image for lifestyle assessment',
+                    'in-progress': 'Capturing house image...',
+                    'completed': 'House image captured'
+                },
+                'credit-check': {
+                    'ready': 'Perform credit bureau verification',
+                    'in-progress': 'Checking credit...',
+                    'completed': 'Credit check completed'
+                }
+            };
+            return texts[action]?.[status] || 'Processing...';
+        }
+
+        // Get processing time for different actions
+        function getProcessingTime(action) {
+            const times = {
+                'send-otp': 100,
+                'verify-otp': 100,
+                'capture-face': 100,
+                'capture-doc': 100,
+                'verify-data': 100,
+                'capture-house': 100,
+                'credit-check': 100
+            };
+            return times[action] || 2000;
+        }
+
+        // Get current time
+        function getCurrentTime() {
+            const now = new Date();
+            return now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                hour12: true 
+            });
+        }
+
+        // Update progress bar
+        function updateProgressBar() {
+            const progressFill = document.querySelector('.progress-fill');
+            const progressText = document.querySelector('.progress-text');
+            const completedCount = workflowState.completedSteps.length;
+            const percentage = (completedCount / 7) * 100;
+            
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `${completedCount}/7 Steps Completed`;
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            // Add to page
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        // Toggle panel visibility
+        function togglePanel(panelId) {
+            const panel = document.getElementById(panelId);
+            panel.classList.toggle('panel-collapsed');
+            
+            // Update grid layout when panels are collapsed
+            updateGridLayout();
+        }
+
+        // Update grid layout based on panel states
+        function updateGridLayout() {
+            const videoMain = document.querySelector('.video-main');
+            const customerPanel = document.getElementById('customer-info-panel');
+            const workflowPanel = document.getElementById('workflow-panel');
+            
+            let leftWidth = '300px';
+            let rightWidth = '400px';
+            
+            if (customerPanel.classList.contains('panel-collapsed')) {
+                leftWidth = '60px';
+            }
+            
+            if (workflowPanel.classList.contains('panel-collapsed')) {
+                rightWidth = '60px';
+            }
+            
+            videoMain.style.gridTemplateColumns = `${leftWidth} 1fr ${rightWidth}`;
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeWorkflow();
+            
+            // Add event listener for OTP input
+            const otpInput = document.getElementById('otp-input');
+            if (otpInput) {
+                otpInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        verifyOTP();
+                    }
+                });
+            }
+        });
+        function showStepDetails(stepNumber) {
+            const modal = document.getElementById('step-modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalBody = document.getElementById('modal-body');
+            
+            const stepData = {
+                1: {
+                    title: 'Step 1: Send Consent OTP',
+                    content: `
+                        <div class="step-detail-content">
+                            <div class="detail-section">
+                                <h4><i class="fas fa-mobile-alt"></i> OTP Details</h4>
+                                <div class="detail-item">
+                                    <span class="label">Mobile Number:</span>
+                                    <span class="value">+91 98765 43210</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">OTP Sent:</span>
+                                    <span class="value">123456</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Sent Time:</span>
+                                    <span class="value">2:15:32 PM</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value status-success">Delivered</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                2: {
+                    title: 'Step 2: Verify OTP',
+                    content: `
+                        <div class="step-detail-content">
+                            <div class="detail-section">
+                                <h4><i class="fas fa-shield-check"></i> OTP Verification</h4>
+                                <div class="detail-item">
+                                    <span class="label">Entered OTP:</span>
+                                    <span class="value">123456</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Verification Time:</span>
+                                    <span class="value">2:18:45 PM</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value status-success">Verified</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Consent Given:</span>
+                                    <span class="value status-success">Yes</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                3: {
+                    title: 'Step 3: Face Image Capture & Verification',
+                    content: `
+                        <div class="step-detail-content">
+                            <div class="detail-section">
+                                <h4><i class="fas fa-camera"></i> Face Capture</h4>
+                                <div class="detail-item">
+                                    <span class="label">Image Quality:</span>
+                                    <span class="value status-success">High</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Capture Time:</span>
+                                    <span class="value">2:22:15 PM</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Face Detection:</span>
+                                    <span class="value status-success">Detected</span>
+                                </div>
+                            </div>
+                            <div class="detail-section">
+                                <h4><i class="fas fa-user-check"></i> Face Verification</h4>
+                                <div class="detail-item">
+                                    <span class="label">Liveness Check:</span>
+                                    <span class="value status-success">Passed</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Face Match Score:</span>
+                                    <span class="value">98.5%</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Verification Status:</span>
+                                    <span class="value status-success">Verified</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                4: {
+                    title: 'Step 4: ID Document Capture & OCR',
+                    content: `
+                        <div class="step-detail-content">
+                            <div class="detail-section">
+                                <h4><i class="fas fa-id-card"></i> Document Processing</h4>
+                                <div class="detail-item">
+                                    <span class="label">Document Type:</span>
+                                    <span class="value">Aadhaar Card</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Processing Status:</span>
+                                    <span class="value status-progress">In Progress</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">OCR Progress:</span>
+                                    <span class="value">75%</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Start Time:</span>
+                                    <span class="value">2:25:10 PM</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                5: {
+                    title: 'Step 5: DOB, Address & Name Matching',
+                    content: `
+                        <div class="step-detail-content">
+                            <div class="detail-section">
+                                <h4><i class="fas fa-user-check"></i> Data Matching</h4>
+                                <div class="detail-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value status-pending">Pending</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Waiting For:</span>
+                                    <span class="value">Document OCR completion</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                6: {
+                    title: 'Step 6: House Image & Lifestyle Index',
+                    content: `
+                        <div class="step-detail-content">
+                            <div class="detail-section">
+                                <h4><i class="fas fa-home"></i> Lifestyle Assessment</h4>
+                                <div class="detail-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value status-pending">Pending</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Waiting For:</span>
+                                    <span class="value">Previous steps completion</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                },
+                7: {
+                    title: 'Step 7: Credit Bureau Check',
+                    content: `
+                        <div class="step-detail-content">
+                            <div class="detail-section">
+                                <h4><i class="fas fa-credit-card"></i> Credit Check</h4>
+                                <div class="detail-item">
+                                    <span class="label">Status:</span>
+                                    <span class="value status-pending">Pending</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="label">Waiting For:</span>
+                                    <span class="value">All previous steps completion</span>
+                                </div>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+            
+            const step = stepData[stepNumber];
+            modalTitle.textContent = step.title;
+            modalBody.innerHTML = step.content;
+            modal.classList.add('open');
+        }
+
+        function closeStepModal() {
+            document.getElementById('step-modal').classList.remove('open');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('step-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeStepModal();
+            }
+        });
+
+        // Image Modal Functions
+        function showFullImage(imageId, imageTitle, imageTime) {
+            const modal = document.getElementById('image-modal');
+            const modalTitle = document.getElementById('image-modal-title');
+            const modalTime = document.getElementById('image-modal-time');
+            const modalType = document.getElementById('image-modal-type');
+            const fullImage = document.getElementById('full-image');
+            
+            // Set modal content
+            modalTitle.textContent = imageTitle;
+            modalTime.textContent = imageTime;
+            modalType.textContent = imageTitle;
+            
+            // Set full image source (using the same base64 data)
+            const imageData = {
+                'face-image': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgdmlld0JveD0iMCAwIDQ4MCA0ODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiByeD0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMTgwIiByPSI2MCIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTgwIDM2MEM4MCAzMDYuMjc0IDEyNi4yNzQgMjYwIDE4MCAyNjBIMzAwQzM1My43MjYgMjYwIDM5MCAzMDYuMjc0IDM5MCAzNjBWMzYwSDgwVjM2MFoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=',
+                'aadhaar-image': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgdmlld0JveD0iMCAwIDQ4MCA0ODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiByeD0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTYwIiByeD0iMjAiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNjAgMTYwSDMyME0xNjAgMjAwSDMyME0xNjAgMjQwSDMwMCIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjIwIi8+Cjwvc3ZnPgo=',
+                'house-image': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgdmlld0JveD0iMCAwIDQ4MCA0ODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiByeD0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPHBhdGggZD0iMTIwIDM2MFYyNDBMMjQwIDEyMEwzNjAgMjQwVjM2MEgxMjBaIiBmaWxsPSJ3aGl0ZSIvPgo8cGF0aCBkPSJNMTgwIDM2MFYyNjBIMzAwVjM2MEgxODBaIiBmaWxsPSIjNjY3RUVBIi8+CjxwYXRoIGQ9Ik0yMjAgMjYwSDI2MFYzMEgyMjBWMjYwWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==',
+                'pan-image': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgdmlld0JveD0iMCAwIDQ4MCA0ODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiByeD0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTYwIiByeD0iMjAiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNjAgMTYwSDMyME0xNjAgMjAwSDMyME0xNjAgMjQwSDMwMCIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjIwIi8+CjxzdmcgeD0iMzYwIiB5PSIxNjAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9Ik0zMCA2MEg5ME02MCAzMFY5MCIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjE1Ii8+Cjwvc3ZnPgo8L3N2Zz4K',
+                'selfie-image': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgdmlld0JveD0iMCAwIDQ4MCA0ODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiByeD0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPGNpcmNsZSBjeD0iMjQwIiBjeT0iMjAwIiByPSI4MCIgZmlsbD0id2hpdGUiLz4KPGNpcmNsZSBjeD0iMjAwIiBjeT0iMTgwIiByPSIyMCIgZmlsbD0iIzY2N0VFQSIvPgo8Y2lyY2xlIGN4PSIyODAiIGN5PSIxODAiIHI9IjIwIiBmaWxsPSIjNjY3RUVBIi8+CjxwYXRoIGQ9Ik0yMDAgMjYwQzIyMCAyODAgMjYwIDI4MCAyODAgMjYwIiBzdHJva2U9IiM2NjdFRUEiIHN0cm9rZS13aWR0aD0iMjAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K',
+                'additional-doc': 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgwIiBoZWlnaHQ9IjQ4MCIgdmlld0JveD0iMCAwIDQ4MCA0ODAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiByeD0iNDAiIGZpbGw9IiM2NjdFRUEiLz4KPHJlY3QgeD0iMTIwIiB5PSIxMjAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTYwIiByeD0iMjAiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNjAgMTYwSDMyME0xNjAgMjAwSDMyME0xNjAgMjQwSDMwMCIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjIwIi8+CjxzdmcgeD0iMzYwIiB5PSIxNjAiIHdpZHRoPSIxMjAiIGhlaWdodD0iMTIwIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCIgZmlsbD0ibm9uZSI+CjxwYXRoIGQ9IjIwIDIwSDIwMEwyMDAgMjAwSDIwWiIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjEwIi8+CjxwYXRoIGQ9IjYwIDYwTDEwMCAxMDBMMTAwIDYwTDYwIDEwMCIgc3Ryb2tlPSIjNjY3RUVBIiBzdHJva2Utd2lkdGg9IjEwIi8+Cjwvc3ZnPgo8L3N2Zz4K'
+            };
+            
+            fullImage.src = imageData[imageId] || imageData['face-image'];
+            
+            // Set image details
+            const imageDetails = {
+                'face-image': { quality: 'High', size: '2.4 MB', resolution: '1920x1080' },
+                'aadhaar-image': { quality: 'High', size: '3.1 MB', resolution: '2048x1536' },
+                'house-image': { quality: 'Medium', size: '1.8 MB', resolution: '1600x1200' },
+                'pan-image': { quality: 'High', size: '2.7 MB', resolution: '1920x1080' },
+                'selfie-image': { quality: 'High', size: '2.1 MB', resolution: '1920x1080' },
+                'additional-doc': { quality: 'Medium', size: '1.5 MB', resolution: '1280x960' }
+            };
+            
+            const details = imageDetails[imageId] || imageDetails['face-image'];
+            document.getElementById('detail-image-type').textContent = imageTitle;
+            document.getElementById('detail-captured-time').textContent = imageTime;
+            document.getElementById('detail-image-quality').textContent = details.quality;
+            document.getElementById('detail-file-size').textContent = details.size;
+            document.getElementById('detail-resolution').textContent = details.resolution;
+            
+            // Show modal
+            modal.classList.add('open');
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.remove('open');
+        }
+
+        // Report Modal Functions
+        function showReportModal() {
+            const modal = document.getElementById('report-modal');
+            modal.classList.add('open');
+        }
+
+        function closeReportModal() {
+            const modal = document.getElementById('report-modal');
+            modal.classList.remove('open');
+        }
+
+        function downloadReport() {
+            showNotification('Report download started...', 'info');
+            // Simulate download
+            setTimeout(() => {
+                showNotification('Report downloaded successfully!', 'success');
+            }, 2000);
+        }
+
+        function shareReport() {
+            showNotification('Report sharing options opened...', 'info');
+            // Simulate sharing
+            setTimeout(() => {
+                showNotification('Report shared successfully!', 'success');
+            }, 1500);
+        }
+
+        // Close report modal when clicking outside
+        document.getElementById('report-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReportModal();
+            }
+        });
+        document.getElementById('image-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeImageModal();
+            }
+        });
+    </script>
+</body>
+</html>

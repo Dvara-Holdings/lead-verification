@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - LeadGen Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-video"></i>
+            LeadGen Pro
+        </div>
+        <div class="nav-user">
+            <div class="user-info">
+                <i class="fas fa-user-tie"></i>
+                <span>Manager Dashboard</span>
+            </div>
+            <a href="index.html" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                Logout
+            </a>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="dashboard-container">
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-btn active" data-tab="create-meeting">
+                    <i class="fas fa-plus-circle"></i>
+                    Create Meeting
+                </button>
+                <button class="tab-btn" data-tab="meeting-list">
+                    <i class="fas fa-list"></i>
+                    Meeting List
+                </button>
+            </div>
+
+            <!-- Create Meeting Tab -->
+            <div class="tab-content active" id="create-meeting">
+                <div class="meeting-card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-plus-circle"></i> Create New Video Meeting</h2>
+                        <p class="subtitle">Schedule a professional video KYC session with your customer</p>
+                    </div>
+                    
+                    <form class="meeting-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customer-name">
+                                    <i class="fas fa-user"></i>
+                                    Customer Name
+                                </label>
+                                <input type="text" id="customer-name" name="customer-name" placeholder="Enter customer's full name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customer-email">
+                                    <i class="fas fa-envelope"></i>
+                                    Customer Email
+                                </label>
+                                <input type="email" id="customer-email" name="customer-email" placeholder="Enter customer's email address" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="meeting-date">
+                                    <i class="fas fa-calendar"></i>
+                                    Meeting Date
+                                </label>
+                                <input type="date" id="meeting-date" name="meeting-date" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="meeting-time">
+                                    <i class="fas fa-clock"></i>
+                                    Meeting Time
+                                </label>
+                                <input type="time" id="meeting-time" name="meeting-time" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="meeting-notes">
+                                <i class="fas fa-sticky-note"></i>
+                                Additional Notes
+                            </label>
+                            <textarea id="meeting-notes" name="meeting-notes" rows="4" placeholder="Any additional notes or special requirements for this meeting..."></textarea>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" onclick="window.location.href='index.html'">
+                                <i class="fas fa-times"></i>
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <span class="btn-text">Create Meeting</span>
+                                <span class="btn-icon">
+                                    <i class="fas fa-arrow-right"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Meeting List Tab -->
+            <div class="tab-content" id="meeting-list">
+                <div class="meeting-list-container">
+                    <div class="list-header">
+                        <h2><i class="fas fa-list"></i> Meeting List</h2>
+                        <div class="list-stats">
+                            <span class="stat-item">
+                                <i class="fas fa-clock"></i>
+                                3 Active
+                            </span>
+                            <span class="stat-item">
+                                <i class="fas fa-check"></i>
+                                12 Completed
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="meeting-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Meeting Type</th>
+                                    <th>Date & Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="meeting-row active">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div>
+                                                <div class="customer-name">John Doe</div>
+                                                <div class="customer-email">john.doe@email.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="meeting-type">
+                                            <i class="fas fa-tag"></i>
+                                            KYC Verification
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="meeting-datetime">
+                                            <div class="meeting-date">Today</div>
+                                            <div class="meeting-time">2:00 PM</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge active">
+                                            <i class="fas fa-circle"></i>
+                                            Active
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-join" onclick="joinMeeting('KYC-001')">
+                                            <i class="fas fa-video"></i>
+                                            Join Meeting
+                                        </button>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="meeting-row scheduled">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div>
+                                                <div class="customer-name">Jane Smith</div>
+                                                <div class="customer-email">jane.smith@email.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="meeting-type">
+                                            <i class="fas fa-tag"></i>
+                                            Document Verification
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="meeting-datetime">
+                                            <div class="meeting-date">Tomorrow</div>
+                                            <div class="meeting-time">10:00 AM</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge scheduled">
+                                            <i class="fas fa-clock"></i>
+                                            Scheduled
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-join" onclick="joinMeeting('KYC-002')">
+                                            <i class="fas fa-video"></i>
+                                            Join Meeting
+                                        </button>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="meeting-row completed">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div>
+                                                <div class="customer-name">Mike Johnson</div>
+                                                <div class="customer-email">mike.johnson@email.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="meeting-type">
+                                            <i class="fas fa-tag"></i>
+                                            Identity Verification
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="meeting-datetime">
+                                            <div class="meeting-date">Yesterday</div>
+                                            <div class="meeting-time">3:30 PM</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge completed">
+                                            <i class="fas fa-check"></i>
+                                            Completed
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-view" onclick="viewMeeting('KYC-003')">
+                                            <i class="fas fa-eye"></i>
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="meeting-row completed">
+                                    <td>
+                                        <div class="customer-info">
+                                            <div class="customer-avatar">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div>
+                                                <div class="customer-name">Sarah Wilson</div>
+                                                <div class="customer-email">sarah.wilson@email.com</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="meeting-type">
+                                            <i class="fas fa-tag"></i>
+                                            Account Setup
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="meeting-datetime">
+                                            <div class="meeting-date">2 days ago</div>
+                                            <div class="meeting-time">11:00 AM</div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge completed">
+                                            <i class="fas fa-check"></i>
+                                            Completed
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-view" onclick="viewMeeting('KYC-004')">
+                                            <i class="fas fa-eye"></i>
+                                            View Details
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comprehensive Meeting Report Modal -->
+    <div class="report-modal" id="report-modal">
+        <div class="report-modal-content">
+            <div class="report-modal-header">
+                <h3><i class="fas fa-file-alt"></i> Meeting Report - <span id="report-meeting-id">KYC-001</span></h3>
+                <div class="report-actions">
+                    <button class="btn-action" onclick="downloadMeetingReport()">
+                        <i class="fas fa-download"></i>
+                        Download PDF
+                    </button>
+                    <button class="btn-action" onclick="shareMeetingReport()">
+                        <i class="fas fa-share"></i>
+                        Share
+                    </button>
+                    <button class="close-report-modal" onclick="closeMeetingReport()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="report-modal-body">
+                <div class="report-section">
+                    <h4><i class="fas fa-info-circle"></i> Meeting Information</h4>
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <span class="report-label">Meeting ID:</span>
+                            <span class="report-value" id="report-meeting-id-value">KYC-001</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Customer Name:</span>
+                            <span class="report-value" id="report-customer-name">John Doe</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Meeting Type:</span>
+                            <span class="report-value" id="report-meeting-type">KYC Verification</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Date:</span>
+                            <span class="report-value" id="report-meeting-date">December 15, 2024</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Duration:</span>
+                            <span class="report-value" id="report-meeting-duration">45 minutes</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Status:</span>
+                            <span class="report-value status-completed" id="report-meeting-status">Completed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h4><i class="fas fa-user"></i> Customer Information</h4>
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <span class="report-label">Full Name:</span>
+                            <span class="report-value" id="report-customer-fullname">John Doe</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Email:</span>
+                            <span class="report-value" id="report-customer-email">john.doe@email.com</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Phone:</span>
+                            <span class="report-value" id="report-customer-phone">+91 98765 43210</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Location:</span>
+                            <span class="report-value" id="report-customer-location">Mumbai, Maharashtra</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">Date of Birth:</span>
+                            <span class="report-value" id="report-customer-dob">15 March 1985</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-label">PAN Number:</span>
+                            <span class="report-value" id="report-customer-pan">ABCDE1234F</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h4><i class="fas fa-tasks"></i> KYC Workflow Summary</h4>
+                    <div class="workflow-summary">
+                        <div class="workflow-item completed">
+                            <div class="workflow-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="workflow-details">
+                                <h5>Send Consent OTP</h5>
+                                <p>OTP sent successfully to customer's mobile</p>
+                                <span class="workflow-time">Completed at 2:15 PM</span>
+                            </div>
+                        </div>
+                        <div class="workflow-item completed">
+                            <div class="workflow-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="workflow-details">
+                                <h5>Verify OTP</h5>
+                                <p>OTP verified successfully</p>
+                                <span class="workflow-time">Completed at 2:18 PM</span>
+                            </div>
+                        </div>
+                        <div class="workflow-item completed">
+                            <div class="workflow-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="workflow-details">
+                                <h5>Face Image Capture & Verification</h5>
+                                <p>Face captured and verified successfully</p>
+                                <span class="workflow-time">Completed at 2:22 PM</span>
+                            </div>
+                        </div>
+                        <div class="workflow-item completed">
+                            <div class="workflow-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="workflow-details">
+                                <h5>ID Document Capture & OCR</h5>
+                                <p>Document captured and processed successfully</p>
+                                <span class="workflow-time">Completed at 2:25 PM</span>
+                            </div>
+                        </div>
+                        <div class="workflow-item completed">
+                            <div class="workflow-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="workflow-details">
+                                <h5>DOB, Address & Name Matching</h5>
+                                <p>Data verified successfully</p>
+                                <span class="workflow-time">Completed at 2:28 PM</span>
+                            </div>
+                        </div>
+                        <div class="workflow-item completed">
+                            <div class="workflow-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="workflow-details">
+                                <h5>House Image & Lifestyle Index</h5>
+                                <p>House image captured and lifestyle assessed</p>
+                                <span class="workflow-time">Completed at 2:30 PM</span>
+                            </div>
+                        </div>
+                        <div class="workflow-item completed">
+                            <div class="workflow-icon">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="workflow-details">
+                                <h5>Credit Bureau Check</h5>
+                                <p>Credit check completed successfully</p>
+                                <span class="workflow-time">Completed at 2:32 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h4><i class="fas fa-images"></i> Captured Documents</h4>
+                    <div class="documents-grid">
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="document-info">
+                                <h5>Face Image</h5>
+                                <p>High quality face capture</p>
+                                <span class="document-time">2:22 PM</span>
+                            </div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <div class="document-info">
+                                <h5>Aadhaar Card</h5>
+                                <p>Government ID verification</p>
+                                <span class="document-time">2:25 PM</span>
+                            </div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="document-info">
+                                <h5>House Image</h5>
+                                <p>Residential verification</p>
+                                <span class="document-time">2:28 PM</span>
+                            </div>
+                        </div>
+                        <div class="document-item">
+                            <div class="document-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <div class="document-info">
+                                <h5>PAN Card</h5>
+                                <p>Tax identification</p>
+                                <span class="document-time">2:30 PM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h4><i class="fas fa-credit-card"></i> Credit Bureau Details</h4>
+                    <div class="credit-bureau-details">
+                        <div class="credit-summary">
+                            <div class="credit-score-card">
+                                <div class="score-circle">
+                                    <span class="score-number" id="credit-score-number">750</span>
+                                    <span class="score-label">Credit Score</span>
+                                </div>
+                                <div class="score-category" id="credit-score-category">Good</div>
+                            </div>
+                            <div class="credit-overview">
+                                <div class="overview-item">
+                                    <span class="overview-label">Report Date:</span>
+                                    <span class="overview-value" id="credit-report-date">December 15, 2024</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span class="overview-label">Bureau:</span>
+                                    <span class="overview-value" id="credit-bureau-name">CIBIL</span>
+                                </div>
+                                <div class="overview-item">
+                                    <span class="overview-label">Report ID:</span>
+                                    <span class="overview-value" id="credit-report-id">CIBIL-2024-123456</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="credit-details-grid">
+                            <div class="credit-detail-section">
+                                <h5><i class="fas fa-chart-line"></i> Credit History</h5>
+                                <div class="detail-grid">
+                                    <div class="detail-item">
+                                        <span class="detail-label">Total Accounts:</span>
+                                        <span class="detail-value" id="total-accounts">8</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Active Accounts:</span>
+                                        <span class="detail-value" id="active-accounts">6</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Closed Accounts:</span>
+                                        <span class="detail-value" id="closed-accounts">2</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Credit Utilization:</span>
+                                        <span class="detail-value" id="credit-utilization">35%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="credit-detail-section">
+                                <h5><i class="fas fa-exclamation-triangle"></i> Payment History</h5>
+                                <div class="detail-grid">
+                                    <div class="detail-item">
+                                        <span class="detail-label">On-Time Payments:</span>
+                                        <span class="detail-value success" id="on-time-payments">98%</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Late Payments (30+ days):</span>
+                                        <span class="detail-value" id="late-payments">2</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Default Accounts:</span>
+                                        <span class="detail-value" id="default-accounts">0</span>
+                                    </div>
+                                    <div class="detail-item">
+                                        <span class="detail-label">Collections:</span>
+                                        <span class="detail-value" id="collections">0</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="credit-detail-section">
+                                <h5><i class="fas fa-university"></i> Account Types</h5>
+                                <div class="account-types">
+                                    <div class="account-type-item">
+                                        <div class="account-icon">
+                                            <i class="fas fa-credit-card"></i>
+                                        </div>
+                                        <div class="account-info">
+                                            <span class="account-name">Credit Cards</span>
+                                            <span class="account-count">3 accounts</span>
+                                        </div>
+                                    </div>
+                                    <div class="account-type-item">
+                                        <div class="account-icon">
+                                            <i class="fas fa-home"></i>
+                                        </div>
+                                        <div class="account-info">
+                                            <span class="account-name">Home Loan</span>
+                                            <span class="account-count">1 account</span>
+                                        </div>
+                                    </div>
+                                    <div class="account-type-item">
+                                        <div class="account-icon">
+                                            <i class="fas fa-car"></i>
+                                        </div>
+                                        <div class="account-info">
+                                            <span class="account-name">Auto Loan</span>
+                                            <span class="account-count">1 account</span>
+                                        </div>
+                                    </div>
+                                    <div class="account-type-item">
+                                        <div class="account-icon">
+                                            <i class="fas fa-graduation-cap"></i>
+                                        </div>
+                                        <div class="account-info">
+                                            <span class="account-name">Personal Loan</span>
+                                            <span class="account-count">1 account</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="credit-detail-section">
+                                <h5><i class="fas fa-search"></i> Recent Inquiries</h5>
+                                <div class="inquiries-list">
+                                    <div class="inquiry-item">
+                                        <div class="inquiry-date">Dec 10, 2024</div>
+                                        <div class="inquiry-company">HDFC Bank</div>
+                                        <div class="inquiry-type">Credit Card Application</div>
+                                    </div>
+                                    <div class="inquiry-item">
+                                        <div class="inquiry-date">Nov 25, 2024</div>
+                                        <div class="inquiry-company">ICICI Bank</div>
+                                        <div class="inquiry-type">Personal Loan</div>
+                                    </div>
+                                    <div class="inquiry-item">
+                                        <div class="inquiry-date">Oct 15, 2024</div>
+                                        <div class="inquiry-company">SBI Bank</div>
+                                        <div class="inquiry-type">Home Loan</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="credit-risk-assessment">
+                            <h5><i class="fas fa-shield-alt"></i> Risk Assessment</h5>
+                            <div class="risk-indicators">
+                                <div class="risk-item low-risk">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Low Risk Profile</span>
+                                </div>
+                                <div class="risk-item low-risk">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Good Payment History</span>
+                                </div>
+                                <div class="risk-item low-risk">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Stable Employment</span>
+                                </div>
+                                <div class="risk-item low-risk">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>No Recent Defaults</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h4><i class="fas fa-sticky-note"></i> Manager Notes</h4>
+                    <div class="manager-notes">
+                        <p id="report-manager-notes">Customer completed all KYC requirements successfully. All documents are verified and authentic. Credit score is good and customer qualifies for the requested loan amount. No issues identified during the verification process.</p>
+                    </div>
+                </div>
+
+                <div class="report-section">
+                    <h4><i class="fas fa-calendar-check"></i> Next Steps</h4>
+                    <div class="next-steps">
+                        <div class="step-item">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>Document Review</h5>
+                                <p>All documents have been reviewed and approved</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>Account Activation</h5>
+                                <p>Customer account will be activated within 24 hours</p>
+                            </div>
+                        </div>
+                        <div class="step-item">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>Welcome Kit</h5>
+                                <p>Welcome kit will be dispatched to customer address</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetTab = btn.getAttribute('data-tab');
+                
+                // Remove active class from all tabs
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked tab
+                btn.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Create meeting form
+        document.querySelector('.meeting-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.btn-primary');
+            const btnText = btn.querySelector('.btn-text');
+            
+            // Add loading state
+            btn.classList.add('loading');
+            btnText.textContent = 'Creating...';
+            
+            setTimeout(() => {
+                alert('Meeting created successfully! Customer will receive an email invitation.');
+                // Switch to meeting list tab after creation
+                document.querySelector('[data-tab="meeting-list"]').click();
+                btn.classList.remove('loading');
+                btnText.textContent = 'Create Meeting';
+            }, 2000);
+        });
+
+        // Join meeting function
+        function joinMeeting(meetingId) {
+            alert(`Joining meeting ${meetingId}...`);
+            window.location.href = 'video-call.html';
+        }
+
+        // View meeting function
+        function viewMeeting(meetingId) {
+            // Load meeting data based on meeting ID
+            loadMeetingReport(meetingId);
+            // Show the report modal
+            document.getElementById('report-modal').classList.add('open');
+        }
+
+        // Load meeting report data
+        function loadMeetingReport(meetingId) {
+            // Mock data for different meetings
+            const meetingData = {
+                'KYC-003': {
+                    meetingId: 'KYC-003',
+                    customerName: 'Mike Johnson',
+                    meetingType: 'Identity Verification',
+                    meetingDate: 'December 14, 2024',
+                    meetingDuration: '38 minutes',
+                    customerEmail: 'mike.johnson@email.com',
+                    customerPhone: '+91 98765 43211',
+                    customerLocation: 'Delhi, NCR',
+                    customerDOB: '22 July 1988',
+                    customerPAN: 'FGHIJ5678K',
+                    managerNotes: 'Mike completed the identity verification process successfully. All documents were verified and the customer qualifies for the requested services. No issues were encountered during the verification process.',
+                    creditData: {
+                        score: 720,
+                        category: 'Good',
+                        reportDate: 'December 14, 2024',
+                        bureau: 'CIBIL',
+                        reportId: 'CIBIL-2024-789012',
+                        totalAccounts: 6,
+                        activeAccounts: 4,
+                        closedAccounts: 2,
+                        creditUtilization: '28%',
+                        onTimePayments: '95%',
+                        latePayments: '3',
+                        defaultAccounts: '0',
+                        collections: '0'
+                    }
+                },
+                'KYC-004': {
+                    meetingId: 'KYC-004',
+                    customerName: 'Sarah Wilson',
+                    meetingType: 'Account Setup',
+                    meetingDate: 'December 13, 2024',
+                    meetingDuration: '42 minutes',
+                    customerEmail: 'sarah.wilson@email.com',
+                    customerPhone: '+91 98765 43212',
+                    customerLocation: 'Bangalore, Karnataka',
+                    customerDOB: '8 November 1992',
+                    customerPAN: 'LMNOP9012Q',
+                    managerNotes: 'Sarah completed the account setup process successfully. All required documents were submitted and verified. The customer account has been activated and is ready for use.',
+                    creditData: {
+                        score: 680,
+                        category: 'Fair',
+                        reportDate: 'December 13, 2024',
+                        bureau: 'CIBIL',
+                        reportId: 'CIBIL-2024-345678',
+                        totalAccounts: 4,
+                        activeAccounts: 3,
+                        closedAccounts: 1,
+                        creditUtilization: '45%',
+                        onTimePayments: '92%',
+                        latePayments: '5',
+                        defaultAccounts: '0',
+                        collections: '0'
+                    }
+                }
+            };
+
+            const data = meetingData[meetingId] || meetingData['KYC-003'];
+
+            // Update report modal with meeting data
+            document.getElementById('report-meeting-id').textContent = data.meetingId;
+            document.getElementById('report-meeting-id-value').textContent = data.meetingId;
+            document.getElementById('report-customer-name').textContent = data.customerName;
+            document.getElementById('report-meeting-type').textContent = data.meetingType;
+            document.getElementById('report-meeting-date').textContent = data.meetingDate;
+            document.getElementById('report-meeting-duration').textContent = data.meetingDuration;
+            document.getElementById('report-customer-fullname').textContent = data.customerName;
+            document.getElementById('report-customer-email').textContent = data.customerEmail;
+            document.getElementById('report-customer-phone').textContent = data.customerPhone;
+            document.getElementById('report-customer-location').textContent = data.customerLocation;
+            document.getElementById('report-customer-dob').textContent = data.customerDOB;
+            document.getElementById('report-customer-pan').textContent = data.customerPAN;
+            document.getElementById('report-manager-notes').textContent = data.managerNotes;
+
+            // Update credit bureau data
+            if (data.creditData) {
+                document.getElementById('credit-score-number').textContent = data.creditData.score;
+                document.getElementById('credit-score-category').textContent = data.creditData.category;
+                document.getElementById('credit-report-date').textContent = data.creditData.reportDate;
+                document.getElementById('credit-bureau-name').textContent = data.creditData.bureau;
+                document.getElementById('credit-report-id').textContent = data.creditData.reportId;
+                document.getElementById('total-accounts').textContent = data.creditData.totalAccounts;
+                document.getElementById('active-accounts').textContent = data.creditData.activeAccounts;
+                document.getElementById('closed-accounts').textContent = data.creditData.closedAccounts;
+                document.getElementById('credit-utilization').textContent = data.creditData.creditUtilization;
+                document.getElementById('on-time-payments').textContent = data.creditData.onTimePayments;
+                document.getElementById('late-payments').textContent = data.creditData.latePayments;
+                document.getElementById('default-accounts').textContent = data.creditData.defaultAccounts;
+                document.getElementById('collections').textContent = data.creditData.collections;
+            }
+        }
+
+        // Report modal functions
+        function closeMeetingReport() {
+            document.getElementById('report-modal').classList.remove('open');
+        }
+
+        function downloadMeetingReport() {
+            const meetingId = document.getElementById('report-meeting-id').textContent;
+            alert(`Downloading report for ${meetingId}...`);
+            // Simulate download
+            setTimeout(() => {
+                alert('Report downloaded successfully!');
+            }, 2000);
+        }
+
+        function shareMeetingReport() {
+            const meetingId = document.getElementById('report-meeting-id').textContent;
+            alert(`Sharing report for ${meetingId}...`);
+            // Simulate sharing
+            setTimeout(() => {
+                alert('Report shared successfully!');
+            }, 1500);
+        }
+
+        // Close report modal when clicking outside
+        document.getElementById('report-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeMeetingReport();
+            }
+        });
+    </script>
+</body>
+</html>
